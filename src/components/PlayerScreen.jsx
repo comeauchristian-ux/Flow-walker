@@ -1,6 +1,6 @@
 import { ControlBar } from './ControlBar.jsx';
+import { MediaDisplay } from './MediaDisplay.jsx';
 import { ProgressBar } from './ProgressBar.jsx';
-import { ExerciseIllustration } from './ExerciseIllustration.jsx';
 
 function formatTime(totalSeconds) {
   const minutes = Math.floor(totalSeconds / 60);
@@ -60,12 +60,7 @@ export function PlayerScreen({ routine, player, onChooseAnother }) {
           percent={progressPercent}
         />
 
-        {currentBlock && (
-          <ExerciseIllustration 
-            exerciseName={currentBlock.name}
-            status={status}
-          />
-        )}
+        {currentBlock && <MediaDisplay block={currentBlock} status={status} />}
 
         <div className="timer-card">
           <div className="timer-value">{formatTime(remainingTime)}</div>
